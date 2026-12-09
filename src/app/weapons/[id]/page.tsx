@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import DamageChart from "./DamageChart";
@@ -8,6 +9,41 @@ import { ALLOWED_DISCORD_ID } from "@/lib/constants";
 import DeleteWeaponButton from "./DeleteWeaponButton";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const weaponId = Number(id);
+
+  if (!Number.isInteger(weaponId)) {
+    return { robots: { index: false, follow: false } };
+  }
+
+  const weapon = await prisma.weapon.findUnique({
+    where: { id: weaponId },
+    select: {
+      name: true,
+      fireRate: true,
+      magazine: true,
+      category: { select: { name: true } },
+    },
+  });
+
+  if (!weapon) {
+    return { robots: { index: false, follow: false } };
+  }
+
+  return {
+    title: `${weapon.name} BF6 Stats: TTK & Damage | BF6 Weapon Stats`,
+    description: `View ${weapon.name} (${weapon.category.name}) stats for Battlefield 6, including ${weapon.fireRate} RPM, damage by distance, and time-to-kill comparisons.`,
+    alternates: {
+      canonical: `/weapons/${weaponId}`,
+    },
+  };
+}
 
 export async function generateStaticParams() {
   const weapons = await prisma.weapon.findMany({

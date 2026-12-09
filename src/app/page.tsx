@@ -1,8 +1,18 @@
+import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import RankingTable from "@/components/RankingTable";
 import Link from "next/link";
 
 export const dynamic = "force-static";
+
+export const metadata: Metadata = {
+  title: "Battlefield 6 Weapon TTK Rankings | BF6 Weapon Stats",
+  description:
+    "Compare Battlefield 6 weapon time-to-kill (TTK), damage, fire rate, and bullet velocity across weapon classes and distances.",
+  alternates: {
+    canonical: "/",
+  },
+};
 
 async function getWeaponsWithDamages() {
   const weapons = await prisma.weapon.findMany({

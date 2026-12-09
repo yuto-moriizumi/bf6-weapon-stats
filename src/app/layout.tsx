@@ -13,6 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://bf6-weapon-stats.vercel.app"),
   title: "BF6 Weapon Stats",
   description: "Battlefield 6 weapon statistics and TTK rankings",
   verification: {
