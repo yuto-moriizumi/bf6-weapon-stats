@@ -15,6 +15,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "BF6 Weapon Stats",
   description: "Battlefield 6 weapon statistics and TTK rankings",
+  verification: {
+    google: "R6nOBolQisZiTjjd4wPM79lCCHHRL70FDBFM_7kqnsk",
+  },
 };
 
 export default function RootLayout({
@@ -28,6 +31,16 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         {children}
+        <footer className="mt-12 border-t border-gray-300 py-6 text-center text-sm">
+          <a
+            href="https://github.com/yuto-moriizumi/bf6-weapon-stats"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-blue-500 hover:text-blue-600"
+          >
+            GitHub
+          </a>
+        </footer>
       </body>
     </html>
   );
