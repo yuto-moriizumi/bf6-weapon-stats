@@ -2,7 +2,7 @@
 # If the rule is not configured, this workflow will merge every pull request opened by dependabot even if tests fails.
 # Don't forget to configure it!
 name: AutoMerge
-on: pull_request_target
+on: pull_request
 
 permissions:
   pull-requests: write
