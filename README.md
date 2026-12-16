@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BF6 Weapon Stats
 
-## Getting Started
+Battlefield 6 weapon statistics and time-to-kill (TTK) rankings.
 
-First, run the development server:
+**Live site:** https://bf6-weapon-stats.vercel.app/
+
+## Features
+
+- Rank weapons and barrel/loadout variants by TTK at any distance from 0 to 100 m
+- Filter the ranking by weapon category
+- Weapon pages with fire rate, magazine, reload time, loadouts, damage by distance, TTK by distance, and a table of damage, shots to kill, and TTK values
+- Sign in with Discord to add or edit weapons
+
+## Tech Stack
+
+- Next.js (App Router), React, TypeScript
+- Tailwind CSS, Recharts
+- Prisma with PostgreSQL
+- Auth.js (Discord provider)
+
+## Local Setup
+
+```bash
+npm install
+```
+
+Create a `.env` file with the following variables:
+
+- `DATABASE_URL`: PostgreSQL connection string
+- `DISCORD_CLIENT_ID` and `DISCORD_CLIENT_SECRET`: Discord OAuth application credentials
+- `AUTH_SECRET`: secret used by Auth.js
+
+Database migrations are in `prisma/migrations`. Then start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `npm run dev`: start the development server
+- `npm run build`: build for production
+- `npm run typecheck`: run TypeScript type checks
+- `npm run lint`: run ESLint
+- `npm run format:check`: check Prettier formatting
