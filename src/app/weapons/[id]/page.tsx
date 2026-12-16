@@ -7,6 +7,7 @@ import Link from "next/link";
 import { auth } from "@/auth";
 import { ALLOWED_DISCORD_ID } from "@/lib/constants";
 import DeleteWeaponButton from "./DeleteWeaponButton";
+import { calculateTTK } from "@/lib/ttk";
 
 export const dynamic = "force-dynamic";
 
@@ -95,6 +96,9 @@ export default async function WeaponDetailPage({
 
   const session = await auth();
   const canManageWeapons = session?.user?.discordId === ALLOWED_DISCORD_ID;
+  const sortedDamages = [...weapon.damages].sort(
+    (a, b) => a.distance - b.distance,
+  );
 
   return (
     <div className="min-h-screen p-8">
@@ -168,6 +172,54 @@ export default async function WeaponDetailPage({
             loadouts={weapon.loadouts}
           />
         </div>
+
+        {sortedDamages.length > 0 && (
+          <div className="border rounded-lg p-6 mb-8 overflow-x-auto">
+            <h2 className="text-2xl font-bold mb-2">Damage and TTK Table</h2>
+            <p className="text-gray-600 mb-6">
+              TTK is calculated against a 100 HP target, including bullet travel
+              time and the time between shots at {weapon.fireRate} RPM.
+            </p>
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b text-left">
+                  <th className="py-2 pr-4">Distance</th>
+                  <th className="py-2 pr-4">Damage</th>
+                  <th className="py-2 pr-4">Shots to Kill</th>
+                  {weapon.loadouts.map((loadout) => (
+                    <th key={loadout.id} className="py-2 pr-4">
+                      TTK: {loadout.name} ({loadout.bulletVelocity} m/s)
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {sortedDamages.map((damage) => (
+                  <tr key={damage.id} className="border-b">
+                    <td className="py-2 pr-4">{damage.distance}m</td>
+                    <td className="py-2 pr-4">{damage.damage}</td>
+                    <td className="py-2 pr-4">
+                      {Math.ceil(100 / damage.damage)}
+                    </td>
+                    {weapon.loadouts.map((loadout) => (
+                      <td key={loadout.id} className="py-2 pr-4">
+                        {Math.round(
+                          calculateTTK(
+                            sortedDamages,
+                            damage.distance,
+                            loadout.bulletVelocity,
+                            weapon.fireRate,
+                          ),
+                        )}{" "}
+                        ms
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
 
         <div className="border rounded-lg p-6">
           <h2 className="text-2xl font-bold mb-6">Damage by Distance</h2>
