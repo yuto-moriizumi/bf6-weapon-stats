@@ -94,6 +94,12 @@ export default async function WeaponDetailPage({
     notFound();
   }
 
+  const relatedWeapons = await prisma.weapon.findMany({
+    where: { categoryId: weapon.categoryId, id: { not: weapon.id } },
+    select: { id: true, name: true },
+    orderBy: { name: "asc" },
+  });
+
   const session = await auth();
   const canManageWeapons = session?.user?.discordId === ALLOWED_DISCORD_ID;
   const sortedDamages = [...weapon.damages].sort(
@@ -194,26 +200,34 @@ export default async function WeaponDetailPage({
           <div className="border rounded-lg p-6 mb-8 overflow-x-auto">
             <h2 className="text-2xl font-bold mb-2">Damage and TTK Table</h2>
             <p className="text-gray-600 mb-6">
-              TTK is calculated against a 100 HP target, including bullet travel
-              time and the time between shots at {weapon.fireRate} RPM.
+              Damage is measured against the torso. TTK assumes a 100 HP target
+              and includes bullet travel time and the time between shots at{" "}
+              {weapon.fireRate} RPM. Each TTK value is calculated at the start
+              of its distance range; travel time can increase within the range.
             </p>
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b text-left">
-                  <th className="py-2 pr-4">Distance</th>
+                  <th className="py-2 pr-4">Distance range</th>
                   <th className="py-2 pr-4">Damage</th>
                   <th className="py-2 pr-4">Shots to Kill</th>
                   {weapon.loadouts.map((loadout) => (
                     <th key={loadout.id} className="py-2 pr-4">
-                      TTK: {loadout.name} ({loadout.bulletVelocity} m/s)
+                      TTK at range start: {loadout.name} (
+                      {loadout.bulletVelocity} m/s)
                     </th>
                   ))}
                 </tr>
               </thead>
               <tbody>
-                {sortedDamages.map((damage) => (
+                {sortedDamages.map((damage, index) => (
                   <tr key={damage.id} className="border-b">
-                    <td className="py-2 pr-4">{damage.distance}m</td>
+                    <td className="py-2 pr-4 whitespace-nowrap">
+                      {index === 0 ? 0 : damage.distance}m
+                      {sortedDamages[index + 1]
+                        ? ` to < ${sortedDamages[index + 1].distance}m`
+                        : "+"}
+                    </td>
                     <td className="py-2 pr-4">{damage.damage}</td>
                     <td className="py-2 pr-4">
                       {Math.ceil(100 / damage.damage)}
@@ -223,7 +237,7 @@ export default async function WeaponDetailPage({
                         {Math.round(
                           calculateTTK(
                             sortedDamages,
-                            damage.distance,
+                            index === 0 ? 0 : damage.distance,
                             loadout.bulletVelocity,
                             weapon.fireRate,
                           ),
@@ -238,10 +252,30 @@ export default async function WeaponDetailPage({
           </div>
         )}
 
-        <div className="border rounded-lg p-6">
+        <div className="border rounded-lg p-6 mb-8">
           <h2 className="text-2xl font-bold mb-6">Damage by Distance</h2>
           <DamageChart damages={weapon.damages} />
         </div>
+
+        {relatedWeapons.length > 0 && (
+          <section className="border rounded-lg p-6">
+            <h2 className="text-2xl font-bold mb-4">
+              Other {weapon.category.name} Weapons
+            </h2>
+            <ul className="flex flex-wrap gap-x-6 gap-y-2">
+              {relatedWeapons.map((relatedWeapon) => (
+                <li key={relatedWeapon.id}>
+                  <Link
+                    href={`/weapons/${relatedWeapon.id}`}
+                    className="text-blue-500 hover:text-blue-600"
+                  >
+                    {relatedWeapon.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
     </div>
   );
