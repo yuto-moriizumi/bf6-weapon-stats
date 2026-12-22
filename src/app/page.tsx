@@ -59,6 +59,20 @@ export default async function Home() {
           </Link>
         </div>
 
+        <section className="border rounded-lg p-6 mb-8">
+          <h2 className="text-xl font-bold mb-2">Data information</h2>
+          <p>
+            The site administrator manually records weapon stats from the game.
+            Damage values are measured against the torso in the firing range.
+            The applicable game patch has not been recorded.
+          </p>
+          <p className="mt-2 text-sm">
+            Individual weapon pages show when each weapon record was last
+            updated in the database. This is not necessarily the date the stats
+            were verified in-game.
+          </p>
+        </section>
+
         <RankingTable weapons={weapons} categories={categories} />
       </div>
     </div>

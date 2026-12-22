@@ -126,6 +126,23 @@ export default async function WeaponDetailPage({
         <h1 className="text-4xl font-bold mb-2">{weapon.name}</h1>
         <p className="text-gray-600 mb-8">{weapon.category.name}</p>
 
+        <section className="border rounded-lg p-6 mb-8">
+          <h2 className="text-xl font-bold mb-2">Data information</h2>
+          <p>
+            Weapon record last updated:{" "}
+            <time dateTime={weapon.updatedAt.toISOString()}>
+              {weapon.updatedAt.toISOString().slice(0, 10)} (UTC)
+            </time>
+          </p>
+          <p className="mt-2 text-sm">
+            This is the database record&apos;s update date, not necessarily the
+            date the stats were verified in-game. The site administrator
+            manually records weapon stats from the game and measures torso
+            damage in the firing range. The applicable game patch has not been
+            recorded.
+          </p>
+        </section>
+
         <div className="grid grid-cols-3 gap-6 mb-8">
           <div className="border rounded-lg p-6">
             <p className="text-sm text-gray-500">Fire Rate</p>
