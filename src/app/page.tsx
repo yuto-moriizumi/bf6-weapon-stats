@@ -60,6 +60,23 @@ export default async function Home() {
         </div>
 
         <section className="border rounded-lg p-6 mb-8">
+          <h2 className="text-xl font-bold mb-2">How to compare weapon TTK</h2>
+          <p>
+            Compare Battlefield 6 weapons and barrel variants by time to kill
+            (TTK) at distances from 0 to 100 meters. Use the category checkboxes
+            to filter weapons and the distance slider to update the ranking.
+            Select a weapon name for its damage and TTK charts.
+          </p>
+          <p className="mt-2">
+            TTK is calculated against a target with 100 HP using the recorded
+            torso damage at the selected distance. It includes bullet travel
+            time and the time between shots based on fire rate, assuming every
+            shot hits and the first shot is fired immediately. Lower TTK ranks
+            higher.
+          </p>
+        </section>
+
+        <section className="border rounded-lg p-6 mb-8">
           <h2 className="text-xl font-bold mb-2">Data information</h2>
           <p>
             The site administrator manually records weapon stats from the game.
